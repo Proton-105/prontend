@@ -1,0 +1,158 @@
+@use '@/app/styles/variables' as *;
+
+.positionCard {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-4;
+  transition: all $transition-duration;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-elevated-dark;
+    border-color: $color-accent;
+  }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.tokenInfo {
+  display: flex;
+  gap: $spacing-3;
+  align-items: center;
+}
+
+.tokenNameRow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-1;
+  margin-bottom: $spacing-1;
+}
+
+.tokenSymbol {
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  font-family: $font-family-mono;
+}
+
+.positionType {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  background-color: $color-surface-darker;
+  color: $color-text-tertiary;
+  padding: 2px $spacing-1;
+  border-radius: $border-radius;
+  text-transform: uppercase;
+  letter-spacing: $letter-spacing-wide;
+}
+
+.entryInfo {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  font-family: $font-family-mono;
+}
+
+.pnlInfo {
+  text-align: right;
+}
+
+.pnlPercent {
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+
+  &.positive {
+    color: $color-success;
+  }
+  &.negative {
+    color: $color-error;
+  }
+}
+
+.pnlAbsolute {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+
+  &.positive {
+    color: rgba($color-success, 0.8);
+  }
+  &.negative {
+    color: rgba($color-error, 0.8);
+  }
+}
+
+.details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-4;
+  padding-top: $spacing-4;
+  border-top: 1px solid $color-border-dark;
+}
+
+.detailItem {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-1;
+
+  &.right {
+    text-align: right;
+  }
+}
+
+.detailLabel {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  color: $color-text-tertiary;
+  text-transform: uppercase;
+  letter-spacing: $letter-spacing-wide;
+}
+
+.valueChange {
+  display: flex;
+  align-items: center;
+  gap: $spacing-1;
+  font-size: $font-size-sm;
+  font-family: $font-family-mono;
+}
+
+.arrow {
+  color: $color-text-tertiary;
+}
+
+.tpSl {
+  font-size: $font-size-sm;
+  font-family: $font-family-mono;
+}
+
+.actions {
+  display: flex;
+  gap: $spacing-2;
+  padding-top: $spacing-2;
+}
+
+.actionButton {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-1;
+  background-color: $color-surface-darker;
+  border: 1px solid $color-border-dark;
+  border-radius: $border-radius-lg;
+  padding: $spacing-2;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  color: $color-text-light;
+  transition: all $transition-duration;
+
+  &:hover {
+    background-color: rgba($color-accent, 0.1);
+    border-color: rgba($color-accent, 0.3);
+  }
+
+  &:active {
+    transform: scale($active-scale);
+  }
+}

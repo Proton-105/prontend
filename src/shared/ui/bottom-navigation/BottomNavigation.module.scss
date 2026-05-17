@@ -1,0 +1,77 @@
+@use '@/app/styles/variables' as *;
+
+.nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: $container-max-width;
+  background-color: rgba($color-surface-dark, 0.95);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid $color-border-dark;
+  padding: $spacing-3 $spacing-6 $spacing-5;
+  z-index: $z-index-sticky;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+}
+
+.item {
+  // Сброс стандартных стилей кнопки
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  outline: none;
+
+  // Наши стили
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-1;
+  color: $color-text-tertiary;
+  transition: all $transition-duration;
+  width: 4rem;
+  position: relative;
+
+  &:hover {
+    color: $color-text-light;
+  }
+
+  &.active {
+    color: $color-accent;
+
+    .label {
+      font-weight: $font-weight-semibold;
+    }
+  }
+
+  .icon {
+    transition: transform $transition-duration;
+  }
+
+  &:hover .icon {
+    transform: translateY(-2px);
+  }
+}
+
+.label {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+}
+
+.activeDot {
+  position: absolute;
+  bottom: -$spacing-2;
+  left: 50%;
+  transform: translateX(-50%);
+  width: $spacing-1;
+  height: $spacing-1;
+  border-radius: $border-radius-full;
+  background-color: $color-accent;
+}

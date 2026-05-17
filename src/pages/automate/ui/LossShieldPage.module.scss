@@ -1,0 +1,527 @@
+@use '@/app/styles/variables' as *;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  background-color: $color-background-dark;
+  color: $color-text-light;
+  font-family: $font-family-display;
+  -webkit-font-smoothing: antialiased;
+}
+
+.header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-6 $spacing-4 $spacing-4;
+  background-color: rgba($color-background-dark, 0.95);
+  backdrop-filter: blur(4px);
+  position: sticky;
+  top: 0;
+  z-index: $z-index-sticky;
+  border-bottom: 1px solid $color-border-dark;
+
+  h1 {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    letter-spacing: $letter-spacing-tight;
+  }
+}
+
+.main {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: none; // Firefox
+  -ms-overflow-style: none; // IE/Edge
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-4;
+  padding: $spacing-2 $spacing-4 150px;
+  max-width: $container-max-width;
+  margin: 0 auto;
+  animation: fadeIn $animation-duration ease-out;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+// Card base
+.card {
+  background-color: $color-surface-dark;
+  border: 1px solid $color-border-dark;
+  border-radius: $border-radius-lg;
+  padding: $spacing-5;
+  box-shadow: $shadow-card-dark;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: $gradient-metallic;
+    background-size: 200% 200%;
+    animation: metallicShine 3s ease-in-out infinite;
+    pointer-events: none;
+  }
+}
+
+// Shield Status Card
+.shieldCard {
+  @extend .card;
+
+  .shieldHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: $spacing-6;
+  }
+
+  .shieldInfo {
+    display: flex;
+    align-items: center;
+    gap: $spacing-3;
+
+    .shieldIcon {
+      width: $spacing-10;
+      height: $spacing-10;
+      border-radius: $border-radius-full;
+      background-color: $color-success-light;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: shieldPulse 2s ease-in-out infinite;
+
+      .icon {
+        color: $color-success;
+        font-size: $icon-size-lg;
+      }
+    }
+
+    .shieldText {
+      display: flex;
+      flex-direction: column;
+
+      .shieldLabel {
+        font-size: $font-size-xs;
+        font-weight: $font-weight-semibold;
+        color: $color-text-secondary;
+        text-transform: uppercase;
+        letter-spacing: $letter-spacing-wider;
+      }
+
+      .shieldStatus {
+        font-size: $font-size-sm;
+        font-weight: $font-weight-semibold;
+        color: $color-success;
+        letter-spacing: $letter-spacing-tight;
+      }
+    }
+  }
+
+  .toggle {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 24px;
+
+    input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #333;
+      border: 1px solid #444;
+      transition: 0.3s;
+      border-radius: 24px;
+
+      &::before {
+        position: absolute;
+        content: '';
+        height: 18px;
+        width: 18px;
+        left: 2px;
+        bottom: 2px;
+        background-color: white;
+        transition: 0.3s;
+        border-radius: 50%;
+      }
+    }
+
+    input:checked + .slider {
+      background-color: $color-success;
+      border-color: $color-success;
+    }
+
+    input:checked + .slider::before {
+      transform: translateX(24px);
+    }
+  }
+}
+
+.progressSection {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-3;
+
+  .progressHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+
+    .label {
+      font-size: $font-size-sm;
+      font-weight: $font-weight-medium;
+      color: $color-text-secondary;
+    }
+
+    .value {
+      text-align: right;
+
+      .used {
+        color: $color-text-light;
+        font-weight: $font-weight-semibold;
+        font-family: $font-family-mono;
+      }
+
+      .limit {
+        color: $color-text-secondary;
+        font-size: $font-size-xs;
+      }
+    }
+  }
+
+  .progressBar {
+    width: 100%;
+    height: 6px;
+    background-color: $color-surface-darker;
+    border-radius: $border-radius-full;
+    overflow: hidden;
+
+    .progressFill {
+      height: 100%;
+      background-color: $color-success;
+      border-radius: $border-radius-full;
+      position: relative;
+      overflow: hidden;
+
+      &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+          90deg,
+          transparent 0%,
+          rgba(255, 255, 255, 0.3) 50%,
+          transparent 100%
+        );
+        background-size: 200% 100%;
+        animation: progressShimmer 2s infinite;
+      }
+    }
+  }
+
+  .infoMessage {
+    display: flex;
+    align-items: center;
+    gap: $spacing-2;
+    color: $color-text-secondary;
+    font-size: $font-size-xs;
+    margin-top: $spacing-2;
+
+    .infoIcon {
+      color: $color-success;
+      font-size: $icon-size-sm;
+    }
+  }
+}
+
+// Limits card
+.limitsCard {
+  @extend .card;
+
+  h3 {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    color: $color-text-secondary;
+    text-transform: uppercase;
+    letter-spacing: $letter-spacing-wider;
+    margin-bottom: $spacing-4;
+  }
+
+  .limitRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: $spacing-2 0;
+
+    .limitLabel {
+      display: flex;
+      align-items: center;
+      gap: $spacing-2;
+
+      .limitIcon {
+        color: $color-text-tertiary;
+        font-size: $icon-size;
+      }
+
+      span {
+        font-size: $font-size-sm;
+        color: $color-text-light;
+      }
+    }
+
+    .limitValue {
+      font-size: $font-size-sm;
+      font-weight: $font-weight-semibold;
+      font-family: $font-family-mono;
+
+      &.error {
+        color: $color-error;
+      }
+
+      &.warning {
+        color: $color-warning;
+      }
+    }
+  }
+
+  .divider {
+    height: 1px;
+    background-color: $color-border-dark;
+    margin: $spacing-1 0;
+  }
+}
+
+// Trigger actions card
+.triggerCard {
+  @extend .card;
+
+  h3 {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    color: $color-text-secondary;
+    text-transform: uppercase;
+    letter-spacing: $letter-spacing-wider;
+    margin-bottom: $spacing-4;
+  }
+
+  .actionList {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-3;
+  }
+
+  .actionItem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: $spacing-2 0;
+
+    .actionInfo {
+      display: flex;
+      align-items: center;
+      gap: $spacing-3;
+
+      .actionIcon {
+        width: $spacing-8;
+        height: $spacing-8;
+        border-radius: $border-radius-md;
+        background-color: $color-surface-darker;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .icon {
+          color: $color-text-tertiary;
+          font-size: $icon-size;
+        }
+      }
+
+      .actionText {
+        display: flex;
+        flex-direction: column;
+
+        .actionTitle {
+          font-size: $font-size-sm;
+          font-weight: $font-weight-medium;
+          color: $color-text-light;
+        }
+
+        .actionDesc {
+          font-size: $font-size-xs;
+          color: $color-text-tertiary;
+        }
+      }
+    }
+
+    .toggle {
+      @extend .toggle; // переиспользуем тот же стиль
+    }
+  }
+
+  .divider {
+    height: 1px;
+    background-color: $color-border-dark;
+  }
+}
+
+// Stats card
+.statsCard {
+  @extend .card;
+
+  h3 {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    color: $color-text-secondary;
+    text-transform: uppercase;
+    letter-spacing: $letter-spacing-wider;
+    margin-bottom: $spacing-4;
+  }
+
+  .statsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: $spacing-3;
+  }
+
+  .statItem {
+    background-color: $color-surface-darker;
+    border-radius: $border-radius-lg;
+    padding: $spacing-3;
+    text-align: center;
+
+    .statLabel {
+      color: $color-text-secondary;
+      font-size: $font-size-xs;
+      margin-bottom: $spacing-1;
+    }
+
+    .statValue {
+      color: $color-text-light;
+      font-weight: $font-weight-semibold;
+      font-size: $font-size-base;
+      font-family: $font-family-mono;
+
+      &.success {
+        color: $color-success;
+      }
+
+      &.warning {
+        color: $color-warning;
+      }
+    }
+  }
+}
+
+// Advanced button
+.advancedButton {
+  width: 100%;
+  padding: $spacing-4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-2;
+  background-color: $color-surface-dark;
+  border: 1px solid $color-border-dark;
+  border-radius: $border-radius-lg;
+  color: $color-text-light;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  letter-spacing: $letter-spacing-wide;
+  transition: $transition-duration $transition-timing-default;
+  cursor: pointer;
+
+  &:hover {
+    background-color: $color-surface-darker;
+  }
+
+  &:active {
+    transform: scale($active-scale);
+  }
+
+  .icon {
+    font-size: $icon-size;
+  }
+}
+
+// Disclaimer
+.disclaimer {
+  color: $color-text-tertiary;
+  font-size: $font-size-xs;
+  text-align: center;
+  padding: 0 $spacing-4;
+}
+
+// Background effects
+.backgroundEffects {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: $z-index-background;
+  overflow: hidden;
+  opacity: 0.4;
+
+  .blob1 {
+    position: absolute;
+    top: -10%;
+    left: 20%;
+    width: 50%;
+    height: 50%;
+    background-color: rgba($color-success, 0.1);
+    border-radius: 50%;
+    filter: blur(120px);
+  }
+
+  .blob2 {
+    position: absolute;
+    bottom: -10%;
+    right: -10%;
+    width: 40%;
+    height: 40%;
+    background-color: rgba($color-accent, 0.05);
+    border-radius: 50%;
+    filter: blur(100px);
+  }
+}
+
+// Animations
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes metallicShine {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes shieldPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes progressShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}

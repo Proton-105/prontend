@@ -1,0 +1,14 @@
+{
+  "title": "Портфель",
+  "totalBalance": "Общий баланс",
+  "lossShield": "Защита от убытков",
+  "active": "Активна",
+  "configure": "Настроить",
+  "dailyLimitUsed": "Использовано за день",
+  "positions": "Позиции",
+  "history": "История",
+  "valueChange": "Изменение стоимости",
+  "sell": "Продать",
+  "details": "Детали",
+  "exit": "Выйти"
+}

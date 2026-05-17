@@ -1,0 +1,10 @@
+@use '@/app/styles/variables' as *;
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  font-style: normal;
+  transition: color $transition-duration $transition-timing-default;
+}

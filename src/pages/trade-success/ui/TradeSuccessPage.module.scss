@@ -1,0 +1,705 @@
+@use '@/app/styles/variables' as *;
+
+.page {
+  min-height: 100vh;
+  height: 100vh; // фиксируем высоту для корректной работы overflow
+  background-color: $color-background-dark;
+  color: $color-text-light;
+  font-family: $font-family-display;
+  position: relative;
+  overflow-y: auto; // скролл всей страницы, появляется при необходимости
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-4;
+  padding-top: 20px;
+  position: sticky;
+  top: 0;
+  background-color: rgba($color-background-dark, 0.95);
+  backdrop-filter: blur(4px);
+  border-bottom: 1px solid $color-border-dark;
+  z-index: $z-index-sticky;
+
+  h1 {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    letter-spacing: $letter-spacing-tight;
+    animation: fadeIn $animation-duration ease-out;
+  }
+}
+
+.main {
+  flex: 1;
+  // Убираем overflow-y: scroll и скрытие скроллбаров
+  padding: $spacing-6 $spacing-4 6rem; // нижний отступ увеличен для BottomNavigation
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-6;
+  animation: slideUp $animation-duration ease-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ping {
+  75%, 100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes successPulse {
+  0%, 100% {
+    box-shadow: 0 0 30px rgba($color-success, 0.2);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 45px rgba($color-success, 0.35);
+    transform: scale(1.03);
+  }
+}
+
+@keyframes bounce {
+  from { transform: translateY(0) scale(1); }
+  to { transform: translateY(-8px) scale(1.1); }
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(-100px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes pricePulse {
+  0%, 100% { box-shadow: 0 0 20px rgba($color-success, 0.15); }
+  50% { box-shadow: 0 0 30px rgba($color-success, 0.25); }
+}
+
+.metallicBg {
+  background: $gradient-metallic;
+  background-size: 200% 200%;
+  animation: metallic-shine 3s ease-in-out infinite;
+}
+
+@keyframes metallic-shine {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+// Confetti
+.confettiContainer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: $z-index-background;
+}
+
+.confetti {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  opacity: 0.7;
+  animation: confettiFall linear infinite;
+  animation-duration: 3s;
+}
+
+// Background Effects
+.backgroundEffects {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: $z-index-background;
+  overflow: hidden;
+  opacity: 0.2;
+
+  .blob1 {
+    position: absolute;
+    top: 25%;
+    left: 25%;
+    width: 40%;
+    height: 40%;
+    background-color: rgba($color-accent, 0.1);
+    border-radius: 50%;
+    filter: blur(6rem);
+  }
+
+  .blob2 {
+    position: absolute;
+    bottom: 25%;
+    right: 25%;
+    width: 40%;
+    height: 40%;
+    background-color: rgba($color-success, 0.05);
+    border-radius: 50%;
+    filter: blur(6rem);
+  }
+
+  .pulse {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 16rem;
+    height: 16rem;
+    background-color: rgba($color-success, 0.05);
+    border-radius: 50%;
+    animation: ping 3s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+}
+
+// Success Card
+.successCard {
+  background-color: $color-surface-dark;
+  border: 1px solid $color-border-dark;
+  border-radius: $border-radius-xl;
+  padding: $spacing-8;
+  position: relative;
+  overflow: hidden;
+  animation: successPulse 2s ease-in-out infinite;
+
+  .glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 12rem;
+    height: 12rem;
+    background-color: rgba($color-success, 0.1);
+    border-radius: 50%;
+    filter: blur(3rem);
+    pointer-events: none;
+  }
+
+  .content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: $spacing-6;
+  }
+
+  .statusBadge {
+    display: flex;
+    align-items: center;
+    gap: $spacing-2;
+    background-color: rgba($color-success, 0.1);
+    padding: $spacing-1 $spacing-4;
+    border-radius: $border-radius-full;
+    border: 1px solid rgba($color-success, 0.3);
+
+    .statusDot {
+      position: relative;
+      display: flex;
+      height: 0.5rem;
+      width: 0.5rem;
+
+      .ping {
+        position: absolute;
+        display: inline-flex;
+        height: 100%;
+        width: 100%;
+        border-radius: 50%;
+        background-color: $color-success;
+        opacity: 0.75;
+        animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+      }
+
+      .dot {
+        position: relative;
+        display: inline-flex;
+        height: 0.5rem;
+        width: 0.5rem;
+        border-radius: 50%;
+        background-color: $color-success;
+      }
+    }
+
+    .statusText {
+      color: $color-success;
+      font-weight: $font-weight-bold;
+      font-size: $font-size-sm;
+      letter-spacing: $letter-spacing-wide;
+    }
+  }
+
+  .message {
+    .icons {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: $spacing-3;
+      margin-bottom: $spacing-3;
+
+      .tokenIcon {
+        width: 3rem;
+        height: 3rem;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #f97316, #eab308);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #000;
+        font-weight: $font-weight-bold;
+        font-size: $font-size-lg;
+        border: 2px solid $color-border-dark;
+        animation: bounce 1s infinite alternate;
+      }
+
+      .successIcon {
+        width: 3rem;
+        height: 3rem;
+        border-radius: 50%;
+        background-color: rgba($color-success, 0.2);
+        border: 1px solid rgba($color-success, 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: successPulse 2s ease-in-out infinite;
+
+        .trendIcon {
+          color: $color-success;
+          font-size: 2rem;
+        }
+      }
+    }
+
+    .title {
+      font-size: $font-size-2xl;
+      font-weight: $font-weight-bold;
+      line-height: $line-height-tight;
+      margin-bottom: $spacing-2;
+    }
+
+    .spent {
+      font-size: $font-size-lg;
+      color: $color-success;
+      font-family: $font-family-mono;
+      font-weight: $font-weight-medium;
+      background-color: rgba($color-surface-darker, 0.5);
+      padding: $spacing-2 $spacing-4;
+      border-radius: $border-radius-lg;
+      border: 1px solid $color-border-dark;
+      display: inline-block;
+      animation: pricePulse 3s ease-in-out infinite;
+    }
+  }
+}
+
+// Details Card
+.detailsCard {
+  background-color: $color-surface-dark;
+  border: 1px solid $color-border-dark;
+  border-radius: $border-radius-xl;
+  padding: $spacing-5;
+  transition: all $transition-duration;
+
+  &:hover {
+    border-color: rgba($color-accent, 0.3);
+  }
+
+  .detailRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: $spacing-2;
+    border-radius: $border-radius-lg;
+    transition: background $transition-duration;
+
+    &:hover {
+      background-color: rgba($color-surface-darker, 0.5);
+    }
+
+    .label {
+      color: $color-text-secondary;
+      font-size: $font-size-sm;
+      font-weight: $font-weight-medium;
+    }
+
+    .value {
+      font-family: $font-family-mono;
+      font-weight: $font-weight-semibold;
+      color: $color-text-light;
+    }
+
+    .blockBadge {
+      font-family: $font-family-mono;
+      background-color: $color-surface-darker;
+      padding: $spacing-1 $spacing-3;
+      border-radius: $border-radius-lg;
+      border: 1px solid $color-border-dark;
+      color: $color-text-light;
+    }
+
+    .slippageInfo {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+
+      .saved {
+        font-size: $font-size-xs;
+        color: $color-success;
+        background-color: rgba($color-success, 0.1);
+        padding: $spacing-0 $spacing-2;
+        border-radius: $border-radius;
+        margin-top: $spacing-1;
+        border: 1px solid rgba($color-success, 0.2);
+      }
+    }
+
+    .executionInfo {
+      display: flex;
+      align-items: center;
+      gap: $spacing-2;
+
+      .boltIcon {
+        color: $color-success;
+        font-size: $icon-size-sm;
+      }
+
+      .value {
+        color: $color-success;
+      }
+    }
+  }
+
+  .divider {
+    height: 1px;
+    background-color: rgba($color-border-dark, 0.5);
+    margin: $spacing-2 0;
+  }
+}
+
+// Smart Exit Card
+.smartExitCard {
+  background-color: $color-surface-dark;
+  border: 1px solid $color-border-dark;
+  border-radius: $border-radius-xl;
+  padding: $spacing-5;
+  transition: all $transition-duration;
+
+  &:hover {
+    border-color: rgba($color-accent, 0.3);
+  }
+
+  .cardHeader {
+    display: flex;
+    align-items: center;
+    gap: $spacing-2;
+    margin-bottom: $spacing-4;
+
+    .headerLeft {
+      display: flex;
+      align-items: center;
+      gap: $spacing-2;
+
+      .activeDot {
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 50%;
+        background-color: $color-success;
+        box-shadow: 0 0 8px rgba($color-success, 0.6);
+        animation: ping 2s ease-in-out infinite;
+      }
+
+      .headerTitle {
+        color: $color-text-light;
+        font-weight: $font-weight-bold;
+        font-size: $font-size-sm;
+      }
+    }
+
+    .autoBadge {
+      margin-left: auto;
+      background-color: rgba($color-accent, 0.1);
+      padding: $spacing-1 $spacing-2;
+      border-radius: $border-radius;
+      color: $color-accent;
+      font-size: $font-size-xs;
+      font-weight: $font-weight-semibold;
+      border: 1px solid rgba($color-accent, 0.2);
+    }
+  }
+
+  .exitGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $spacing-3;
+
+    .exitItem {
+      background-color: $color-surface-darker;
+      border: 1px solid;
+      border-radius: $border-radius-lg;
+      padding: $spacing-4;
+      display: flex;
+      flex-direction: column;
+      transition: all $transition-duration;
+
+      &:hover {
+        box-shadow: $shadow-elevated-dark;
+      }
+
+      &:first-child {
+        border-color: rgba($color-success, 0.2);
+
+        &:hover {
+          border-color: rgba($color-success, 0.4);
+        }
+
+        .exitIcon {
+          background-color: rgba($color-success, 0.2);
+          border-color: rgba($color-success, 0.3);
+
+          .profitIcon {
+            color: $color-success;
+          }
+        }
+      }
+
+      &:last-child {
+        border-color: rgba($color-error, 0.2);
+
+        &:hover {
+          border-color: rgba($color-error, 0.4);
+        }
+
+        .exitIcon {
+          background-color: rgba($color-error, 0.2);
+          border-color: rgba($color-error, 0.3);
+
+          .lossIcon {
+            color: $color-error;
+          }
+        }
+      }
+
+      .exitLabel {
+        font-size: $font-size-xs;
+        color: $color-text-secondary;
+        text-transform: uppercase;
+        letter-spacing: $letter-spacing-wider;
+        font-weight: $font-weight-semibold;
+        margin-bottom: $spacing-2;
+      }
+
+      .exitValue {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: $spacing-2;
+
+        .percentage {
+          font-family: $font-family-mono;
+          font-weight: $font-weight-bold;
+          font-size: $font-size-lg;
+
+          &:first-child {
+            color: $color-success;
+          }
+
+          &:last-child {
+            color: $color-error;
+          }
+        }
+
+        .exitIcon {
+          width: 2rem;
+          height: 2rem;
+          border-radius: 50%;
+          border: 1px solid;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+      }
+
+      .exitNote {
+        font-size: 0.625rem;
+        color: $color-text-tertiary;
+      }
+    }
+  }
+
+  .positionId {
+    margin-top: $spacing-4;
+    padding-top: $spacing-3;
+    border-top: 1px solid rgba($color-border-dark, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: $font-size-xs;
+
+    .idLabel {
+      color: $color-text-tertiary;
+    }
+
+    .idValue {
+      font-family: $font-family-mono;
+      color: $color-text-light;
+    }
+  }
+}
+
+// Action Buttons
+.actionGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-3;
+  margin-top: $spacing-2;
+
+  .secondaryButton,
+  .primaryButton {
+    padding: $spacing-3 $spacing-4;
+    border-radius: $border-radius-xl;
+    font-weight: $font-weight-semibold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-2;
+    transition: all $transition-duration;
+    cursor: pointer;
+
+    &:active {
+      transform: scale($active-scale-sm);
+    }
+
+    :global(.material-symbols-outlined) {
+      font-size: $icon-size;
+    }
+  }
+
+  .secondaryButton {
+    background-color: $color-surface-dark;
+    border: 1px solid $color-border-dark;
+    color: $color-text-light;
+
+    &:hover {
+      background-color: $color-surface-darker;
+      border-color: rgba($color-accent, 0.5);
+    }
+  }
+
+  .primaryButton {
+    background-color: $color-success;
+    border: 1px solid $color-success;
+    color: $color-background-dark;
+
+    &:hover {
+  
+      box-shadow: 0 0 30px rgba($color-success, 0.35);
+    }
+  }
+}
+
+// Quick Actions
+.quickActions {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2;
+  margin-top: $spacing-4;
+
+  .quickAction {
+    width: 100%;
+    padding: $spacing-3 $spacing-4;
+    border-radius: $border-radius-lg;
+    border: 1px solid $color-border-dark;
+    background-color: $color-surface-dark;
+    color: $color-text-light;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-2;
+    transition: all $transition-duration;
+    cursor: pointer;
+
+    &:hover {
+      background-color: $color-surface-darker;
+      border-color: rgba($color-accent, 0.5);
+    }
+
+    &:active {
+      transform: scale($active-scale-sm);
+    }
+
+    :global(.material-symbols-outlined) {
+      color: $color-text-tertiary;
+      font-size: $icon-size;
+      transition: color $transition-duration;
+
+      &:hover {
+        color: $color-accent;
+      }
+    }
+
+    span {
+      transition: color $transition-duration;
+    }
+  }
+}
+
+.bottomNav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+}
+.sellIcon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background-color: rgba($color-warning, 0.2);
+  border: 1px solid rgba($color-warning, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: successPulse 2s ease-in-out infinite;
+
+  .trendIcon {
+    color: $color-warning;
+    font-size: 2rem;
+  }
+}
+
+.sellSpent {
+  font-size: $font-size-lg;
+  color: $color-warning;
+  font-family: $font-family-mono;
+  font-weight: $font-weight-medium;
+  background-color: rgba($color-surface-darker, 0.5);
+  padding: $spacing-2 $spacing-4;
+  border-radius: $border-radius-lg;
+  border: 1px solid $color-border-dark;
+  display: inline-block;
+  animation: pricePulse 3s ease-in-out infinite;
+}
+
+.buySpent {
+  color: $color-success;
+}

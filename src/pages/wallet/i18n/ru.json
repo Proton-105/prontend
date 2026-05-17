@@ -1,0 +1,23 @@
+{
+  "title": "Кошелек",
+  "activeWallet": "Активный кошелек",
+  "mainWallet": "Основной кошелек",
+  "totalWallets": "Всего кошельков:",
+  "totalBalance": "Всего:",
+  "deposit": "Пополнить",
+  "withdraw": "Вывести",
+  "switch": "Переключить",
+  "manageWallets": "Управление кошельками",
+  "recentTransactions": "Последние транзакции",
+  "today": "Сегодня",
+  "from": "От:",
+  "to": "Кому:",
+  "depositLabel": "Пополнение",
+  "withdrawalLabel": "Вывод",
+  "securityMessage": "Никогда не передавайте свои приватные ключи или секретную фразу. Служба поддержки MarketMuncher никогда не будет их запрашивать.",
+  "switchWallet":"Переключить кошелек",
+  "active":"Активный",
+  "cancel":"Отмена",
+  "confirm":"Подтвердить",
+  "processing":"В обработке"
+}

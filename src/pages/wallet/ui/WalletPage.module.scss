@@ -1,0 +1,710 @@
+@use '@/app/styles/variables' as *;
+
+.page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+  max-width: 28rem; // 448px, соответствует max-w-md
+  margin: 0 auto;
+  background-color: $color-background-dark;
+  border-left: 1px solid $color-border-dark;
+  border-right: 1px solid $color-border-dark;
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 1rem 1rem;
+  background-color: rgba($color-background-dark, 0.95);
+  backdrop-filter: blur(4px);
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  h1 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    font-family: $font-family-display;
+    letter-spacing: -0.025em;
+    color: $color-text-light;
+    animation: fadeIn 0.5s ease-out;
+  }
+
+  button {
+    color: $color-text-secondary;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    transition: $transition-duration;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+
+    &:hover {
+      color: $color-text-light;
+      background-color: $color-surface-darker;
+    }
+  }
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0 1rem 7rem;
+  gap: 1rem;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  animation: slideUp 0.3s ease-out;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+// Card base styles
+.card {
+  border-radius: 0.5rem;
+  border: 1px solid $color-border-dark;
+  background-color: $color-surface-dark;
+  box-shadow: $shadow-card-dark;
+  position: relative;
+  overflow: hidden;
+  transition: $transition-duration;
+}
+
+.metallicBg {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(255, 255, 255, 0) 25%,
+    rgba(0, 0, 0, 0.05) 50%,
+    rgba(255, 255, 255, 0.02) 75%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  background-size: 200% 200%;
+  animation: metallicShine 3s ease-in-out infinite;
+}
+
+.activeWalletCard {
+  @extend .card;
+  @extend .metallicBg;
+  padding: 1.25rem;
+
+  .pattern {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 8rem;
+    height: 8rem;
+    opacity: 0.05;
+    pointer-events: none;
+    background: radial-gradient(circle at top right,  0%, transparent 60%);
+  }
+}
+
+.walletHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 10;
+
+  .label {
+    color: $color-text-secondary;
+    font-family: $font-family-display;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.25rem;
+  }
+
+  .nameRow {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .walletName {
+    color: $color-text-light;
+    font-family: $font-family-display;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .addressBadge {
+    background-color: $color-surface-darker;
+    border: 1px solid $color-border-dark;
+    color: $color-text-secondary;
+    font-size: 0.625rem;
+    padding: 0.125rem 0.5rem;
+    border-radius: 9999px;
+    font-family: $font-family-mono;
+  }
+
+  .iconWrapper {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 9999px;
+    background-color: $color-surface-darker;
+    border: 1px solid $color-border-dark;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: $transition-duration;
+
+    &:hover {
+      border-color: $color-accent;
+    }
+
+    .icon {
+      color: $color-accent;
+      font-size: 1.125rem;
+    }
+  }
+}
+
+.balanceSection {
+  position: relative;
+  z-index: 10;
+  font-family: $font-family-display;
+
+  .balance {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: $color-text-light;
+    letter-spacing: -0.025em;
+    font-family: $font-family-display;
+    margin-bottom: 0.25rem;
+    animation: balanceGlow 3s ease-in-out infinite;
+
+    .currency {
+      color: $color-accent;
+      font-size: 1.5rem;
+      font-family: $font-family-display;
+    }
+  }
+
+  .usdValue {
+    color: $color-text-secondary;
+    font-size: 0.875rem;
+  }
+}
+
+.trend {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+
+  .trendBadge {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 9999px;
+    background-color: $color-surface-darker;
+    border: 1px solid $color-border-dark;
+
+    .trendIcon {
+      color: green;
+      font-size: 0.75rem;
+    }
+
+    .trendValue {
+      color: green;
+    }
+  }
+
+  .trendLabel {
+    color: $color-accent-hover;
+    font-family: $font-family-display;
+  }
+}
+
+.summaryStrip {
+  @extend .card;
+  @extend .metallicBg;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  .item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    .itemIcon {
+      color: $color-text-secondary;
+      font-size: 1rem;
+    }
+
+    .itemText {
+      color: $color-text-secondary;
+      font-size: 0.875rem;
+      font-weight: 500;
+      font-family: $font-family-display;
+
+      .itemValue {
+        color: $color-text-light;
+        font-family: $font-family-mono;
+      }
+    }
+  }
+}
+
+.actionsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.actionButton {
+  @extend .card;
+  @extend .metallicBg;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 6rem;
+  padding: 1rem 0;
+  border: 1px solid $color-border-dark;
+  background-color: $color-surface-dark;
+  cursor: pointer;
+  transition: $transition-duration;
+
+  &:hover {
+    border-color: rgba(grey, 0.5);
+    background-color: $color-surface-darker;
+
+    .actionIconWrapper {
+      transform: scale(1.1);
+      border-color: $color-accent;
+    }
+
+    .actionLabel {
+      color: $color-text-light;
+    }
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  .actionIconWrapper {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 9999px;
+    background-color: $color-surface-darker;
+    border: 1px solid $color-border-dark;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: $transition-duration;
+
+    .actionIcon {
+      color: $color-text-light;
+      font-size: 1.25rem;
+      transition: $transition-duration;
+
+      &:hover {
+        color: $color-accent;
+      }
+    }
+  }
+
+  .actionLabel {
+    color: $color-text-secondary;
+    font-size: 0.75rem;
+    font-weight: 500;
+    transition: $transition-duration;
+  }
+}
+
+.manageButton {
+  @extend .card;
+  @extend .metallicBg;
+  width: 100%;
+  height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid $color-border-dark;
+  background-color: $color-surface-dark;
+  cursor: pointer;
+  transition: $transition-duration;
+
+  &:hover {
+    background-color: $color-surface-darker;
+    border-color: rgba(grey, 0.3);
+
+    .manageIcon {
+      color: $color-accent;
+    }
+
+    .manageText {
+      color: $color-accent;
+    }
+  }
+
+  &:active {
+    transform: scale(0.99);
+  }
+
+  .manageIcon {
+    color: $color-text-secondary;
+    font-size: 1.125rem;
+    transition: $transition-duration;
+  }
+
+  .manageText {
+    color: $color-text-light;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: $transition-duration;
+  }
+}
+
+.transactionsSection {
+  margin-top: 0.5rem;
+
+  .sectionHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+
+    h3 {
+      color: $color-text-light;
+      font-size: 0.875rem;
+      font-weight: 600;
+      font-family: $font-family-display;
+    }
+
+    .todayTag {
+      color: $color-text-secondary;
+      font-size: 0.75rem;
+      font-family: $font-family-display;
+    }
+  }
+
+  .transactionsList {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+.transactionItem {
+  @extend .card;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem;
+  border: 1px solid $color-border-dark;
+  background-color: $color-surface-dark;
+  cursor: pointer;
+  transition: $transition-duration;
+
+  &:hover {
+    background-color: $color-surface-darker;
+  }
+
+  .left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    .iconBox {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 0.375rem;
+      background-color: $color-surface-darker;
+      border: 1px solid $color-border-dark;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      .iconDeposit {
+        color: green;
+        font-size: 1rem;
+      }
+
+      .iconWithdraw {
+        color: red;
+        font-size: 1rem;
+      }
+    }
+
+    .info {
+      p {
+        color: $color-text-light;
+        font-size: 0.875rem;
+        font-family: $font-family-display;
+        font-weight: 500;
+      }
+
+      .meta {
+        color: $color-text-secondary;
+        font-size: 0.75rem;
+      }
+    }
+  }
+
+  .right {
+    text-align: right;
+
+    .amountDeposit {
+      color: green;
+      font-size: 0.875rem;
+      font-weight: 500;
+      font-family: $font-family-mono;
+    }
+
+    .amountWithdraw {
+      color: red;
+      font-size: 0.875rem;
+      font-family: $font-family-mono;
+      font-weight: 500;
+    }
+
+    .time {
+      font-family: $font-family-display;
+      color: $color-text-secondary;
+      font-size: 0.75rem;
+    }
+  }
+}
+
+.securityFooter {
+  @extend .card;
+  background-color: rgba($color-surface-dark, 0.5);
+  border-color: rgba($color-border-dark, 0.5);
+  padding: 0.75rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-top: auto;
+
+  .shieldIcon {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.375rem;
+    background-color: $color-surface-darker;
+    border: 1px solid $color-border-dark;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.125rem;
+
+    .icon {
+      color: $color-accent-hover;
+      font-size: 1.125rem;
+      animation: shieldPulse 2s ease-in-out infinite;
+    }
+  }
+
+  p {
+    color: $color-accent-hover;
+    font-size: 0.75rem;
+    font-family: $font-family-display;
+    line-height: 1.5;
+  }
+}
+
+// Modal styles
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.modal {
+  background: $color-surface-dark;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: $shadow-card-dark;
+  border: 1px solid $color-border-dark;
+  animation: slideUp 0.2s ease-out;
+
+  h3 {
+    font-family: $font-family-display;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+    color: $color-text-light;
+  }
+
+  input {
+    width: 90%;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    background: $color-background-dark;
+    border: 1px solid $color-border-dark;
+    border-radius: 0.5rem;
+    color: $color-text-light;
+    font-family: $font-family-mono;
+    transition: $transition-duration;
+
+    &:focus {
+      outline: none;
+      border-color: $color-accent;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+    }
+  }
+
+  .modalActions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+
+    button {
+      flex: 1;
+      padding: 0.75rem;
+      border-radius: 0.5rem;
+      background: $color-surface;
+      border: none;
+      color: $color-text-light;
+      cursor: pointer;
+      font-weight: 500;
+      transition: $transition-duration;
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      &:first-child {
+        background: transparent;
+        border: 1px solid $color-border-dark;
+
+        &:hover:not(:disabled) {
+          background: $color-surface-darker;
+        }
+      }
+
+      &:last-child {
+        background: $color-accent;
+
+        &:hover:not(:disabled) {
+          background: $color-accent-hover;
+        }
+      }
+    }
+  }
+
+  .walletList {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 0.25rem;
+  }
+
+  .walletOption {
+    width: 100%;
+    padding: 0.875rem;
+    background: #00ff5005;
+    border: 1px solid $color-border-dark;
+    border-radius: 0.75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: $transition-duration;
+    text-align: left;
+
+    &:hover {
+      background: $color-surface-darker;
+      border-color: $color-accent;
+    }
+
+    .walletAddress {
+      font-family: $font-family-mono;
+      font-size: 0.875rem;
+      color: $color-text-light;
+    }
+
+    .activeBadge {
+      font-size: 0.7rem;
+      padding: 0.2rem 0.6rem;
+      background: $color-accent;
+      border-radius: 9999px;
+      color: white;
+      font-weight: 500;
+    }
+  }
+
+  .activeWalletOption {
+    border-color: $color-accent;
+    background: #00ff5005;
+  }
+
+  .cancelButton {
+    width: 100%;
+    padding: 0.75rem;
+    background: transparent;
+    border: 1px solid $color-border-dark;
+    border-radius: 0.5rem;
+    color: $color-text-secondary;
+    font-weight: 500;
+    cursor: pointer;
+    transition: $transition-duration;
+
+    &:hover {
+      background: $color-surface-darker;
+      color: $color-text-light;
+    }
+  }
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes slideUp {
+  0% { transform: translateY(10px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes metallicShine {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes balanceGlow {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; }
+}
+
+@keyframes shieldPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}

@@ -1,0 +1,30 @@
+@use '@/app/styles/variables' as *;
+
+.input {
+ 
+  height: $input-height;
+  border-radius: $border-radius-lg;
+  background-color: $color-surface-darker;
+  border: 1px solid $color-border-dark;
+  padding: 0 $spacing-4;
+  color: $color-text-light;
+  font-size: $font-size-md;
+  font-family: $font-family-mono;
+  letter-spacing: $letter-spacing-wide;
+  transition: all $transition-duration;
+
+  &::placeholder {
+    color: $color-text-secondary;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $color-accent;
+    box-shadow: 0 0 0 1px rgba($color-accent, 0.2);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

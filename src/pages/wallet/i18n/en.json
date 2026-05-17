@@ -1,0 +1,23 @@
+{
+  "title": "Wallet",
+  "activeWallet": "Active Wallet",
+  "mainWallet": "Main Wallet",
+  "totalWallets": "Total wallets:",
+  "totalBalance": "Total:",
+  "deposit": "Deposit",
+  "withdraw": "Withdraw",
+  "switch": "Switch",
+  "manageWallets": "Manage Wallets",
+  "recentTransactions": "Recent Transactions",
+  "today": "Today",
+  "from": "From:",
+  "to": "To:",
+  "depositLabel": "Deposit",
+  "withdrawalLabel": "Withdrawal",
+  "securityMessage": "Never share your private keys or recovery phrase. MarketMuncher support will never ask for them.",
+  "switchWallet":"Switch Wallet",
+  "active":"Active",
+  "cancel":"Cancel",
+  "confirm":"Confirm",
+  "processing":"In processing"
+}

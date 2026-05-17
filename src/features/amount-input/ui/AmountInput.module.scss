@@ -1,0 +1,129 @@
+@use '@/app/styles/variables' as *;
+
+.card {
+  background-color: $color-surface-dark;
+  border: 1px solid $color-border-dark;
+  border-radius: $border-radius-xl;
+  padding: $spacing-5;
+  position: relative;
+  overflow: hidden;
+  transition: border-color $transition-duration;
+
+  &:hover {
+    border-color: rgba($color-accent, 0.3);
+  }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: $spacing-4;
+}
+
+.label {
+//   color: $color-text-muted;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  text-transform: uppercase;
+  letter-spacing: $letter-spacing-wide;
+}
+
+.available {
+  background-color: $color-surface-darker;
+  padding: $spacing-1 $spacing-3;
+  border-radius: $border-radius-lg;
+  border: 1px solid $color-border-dark;
+  font-size: $font-size-xs;
+//   color: $color-text-muted;
+
+  .availableValue {
+    color: $color-text-light;
+    font-family: $font-family-mono;
+    font-weight: $font-weight-semibold;
+  }
+}
+
+.inputRow {
+  display: flex;
+  align-items: baseline;
+  gap: $spacing-3;
+  margin-bottom: $spacing-4;
+}
+
+.input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 3rem; // 48px
+  font-weight: $font-weight-bold;
+  color: $color-text-light;
+  font-family: $font-family-mono;
+  line-height: 1;
+  height: 4rem;
+
+  &::placeholder {
+    color: $color-border-dark;
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  /* Hide number arrows */
+  &::-webkit-inner-spin-button,
+  &::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  -moz-appearance: textfield;
+}
+
+.unit {
+  font-size: $font-size-2xl;
+//   color: $color-text-muted;
+  font-weight: $font-weight-medium;
+}
+
+.quickButtons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $spacing-3;
+}
+
+.quickButton {
+  height: $spacing-10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $color-surface-darker;
+  border: 1px solid $color-border-dark;
+  border-radius: $border-radius-lg;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  transition: all $transition-duration;
+  cursor: pointer;
+
+  &:hover {
+    border-color: rgba($color-accent, 0.5);
+    color: $color-text-light;
+  }
+  &:active {
+    transform: scale($active-scale-sm);
+  }
+}
+
+.maxButton {
+  composes: quickButton;
+  background-color: rgba($color-success, 0.2);
+  border-color: rgba($color-success, 0.3);
+  color: $color-success;
+  font-weight: $font-weight-bold;
+
+  &:hover {
+    background-color: rgba($color-success, 0.3);
+    border-color: rgba($color-success, 0.4);
+  }
+}

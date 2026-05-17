@@ -1,0 +1,19 @@
+{
+  "executeTrade": "Совершить сделку",
+  "buy": "КУПИТЬ",
+  "sell": "ПРОДАТЬ",
+  "tokenAddress": "Адрес токена",
+  "rugRadar": "Rug Radar",
+  "pasteAddress": "Вставьте адрес...",
+  "amountSol": "Сумма (SOL)",
+  "available": "Доступно",
+  "estimatedReceived": "Ожидаемое получение",
+  "priceImpact": "Влияние на цену",
+  "networkFee": "Комиссия сети",
+  "minimumReceived": "Минимум к получению",
+  "advancedOptions": "Дополнительные настройки",
+  "autoSlippage": "Авто (1%)",
+  "executeBuy": "Купить",
+  "executeSell": "Продать",
+  "executing": "Выполняется..."
+}

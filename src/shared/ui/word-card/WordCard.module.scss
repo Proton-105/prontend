@@ -1,0 +1,33 @@
+@use '@/app/styles/variables' as *;
+
+.wordCard {
+  background-color: $color-surface-darker;  // тёмный фон
+  border: 1px solid $color-border-dark;
+  border-radius: $border-radius-md;
+  padding: $spacing-2 $spacing-2;
+  display: flex;
+  align-items: center;
+  gap: $spacing-1;
+  transition: all $transition-duration $transition-timing-default;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: $shadow-card-dark;
+  }
+}
+
+.index {
+  font-family: $font-family-mono;
+  font-size: $font-size-xs;
+  color: $color-text-secondary;  // #666 в тёмной теме
+  width: $spacing-4;
+  text-align: right;
+  user-select: none;
+}
+
+.word {
+  font-family: $font-family-mono;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  color: $color-text-light;
+}

@@ -1,0 +1,150 @@
+@use '@/app/styles/variables' as *;
+
+.card {
+  background-color: $color-surface-dark;
+  border: 1px solid $color-border-dark;
+  border-radius: $border-radius-xl;
+  padding: $spacing-5;
+  position: relative;
+  overflow: hidden;
+  transition: border-color $transition-duration;
+
+  &:hover {
+    border-color: rgba($color-accent, 0.3);
+  }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-3;
+}
+
+.label {
+//   color: $color-text-muted;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  text-transform: uppercase;
+  letter-spacing: $letter-spacing-wide;
+}
+
+.rugIndicator {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+  background-color: $color-surface-darker;
+  padding: $spacing-1 $spacing-3;
+  border-radius: $border-radius-lg;
+  border: 1px solid rgba($color-success, 0.2);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba($color-success, 0.2), transparent);
+    animation: rug-scan 2s ease-in-out infinite;
+  }
+}
+
+.ping {
+  position: relative;
+  width: $spacing-2;
+  height: $spacing-2;
+  span {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background-color: $color-success;
+    opacity: 0.75;
+    animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+  &::after {
+    content: '';
+    position: relative;
+    display: block;
+    width: $spacing-2;
+    height: $spacing-2;
+    border-radius: 50%;
+    background-color: $color-success;
+  }
+}
+
+.rugText {
+  color: $color-success;
+  font-size: $font-size-xs;
+  font-family: $font-family-mono;
+  font-weight: $font-weight-semibold;
+  animation: rug-pulse 1.5s ease-in-out infinite;
+}
+
+.inputRow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+}
+
+.input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-medium;
+  color: $color-text-light;
+  font-family: $font-family-mono;
+
+  &::placeholder {
+    color: rgba($color-text-tertiary, 0.5);
+  }
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.pasteButton {
+  color: $color-text-tertiary;
+  background: transparent;
+  border: none;
+  padding: $spacing-1;
+  border-radius: $border-radius-lg;
+  transition: all $transition-duration;
+  cursor: pointer;
+
+  &:hover {
+    color: $color-accent;
+    background-color: $color-surface-darker;
+  }
+}
+
+@keyframes rug-scan {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+@keyframes ping {
+  75%, 100% { transform: scale(2); opacity: 0; }
+}
+.inputError {
+  border-color: #ff3b30 !important;
+}
+
+.error {
+  font-size: 12px;
+  color: #ff3b30;
+  margin-top: 8px;
+}
+
+.tokenSymbol {
+  font-size: 12px;
+  color: var(--tg-theme-hint-color, #8e8e93);
+  margin-top: 8px;
+  padding-left: 12px;
+}

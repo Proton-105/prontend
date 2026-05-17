@@ -1,0 +1,57 @@
+@use '@/app/styles/variables' as *;
+
+.nav {
+  background-color: $color-background-dark;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-3 $spacing-6 $spacing-6;
+  border-top: 1px solid $color-border-dark;
+}
+
+.item {
+  background: none;
+  border: none;
+  padding: $spacing-2;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  outline: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-1;
+  width: 4rem;
+  position: relative;
+  color: $color-text-tertiary;
+  transition: all $transition-duration;
+
+  &:hover {
+    color: $color-text-light;
+  }
+
+  &.active {
+    color: $color-accent;
+    .label {
+      font-weight: $font-weight-semibold;
+    }
+  }
+}
+
+.label {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+}
+
+.activeDot {
+  position: absolute;
+  bottom: -$spacing-2;
+  left: 50%;
+  transform: translateX(-50%);
+  width: $spacing-1;
+  height: $spacing-1;
+  border-radius: $border-radius-full;
+  background-color: $color-accent;
+//   box-shadow: $shadow-accent-glow;
+}

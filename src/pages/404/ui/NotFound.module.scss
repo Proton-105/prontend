@@ -1,0 +1,52 @@
+@use '@/app/styles/variables' as *;
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  padding: $container-padding;
+  background-color: $color-background;
+  color: $color-text-primary;
+  text-align: center;
+}
+
+.title {
+  font-size: $font-size-2xl;
+  line-height: $line-height-tight;
+  margin-bottom: $spacing-4;
+  color: $color-primary;
+}
+
+.message {
+  font-size: $font-size-lg;
+  line-height: $line-height-normal;
+  margin-bottom: $spacing-6;
+  max-width: 24rem;
+  color: $color-text-secondary;
+}
+
+.button {
+  padding: $button-padding-y $button-padding-x;
+  font-size: $font-size-base;
+  line-height: $line-height-normal;
+  background-color: $color-accent;
+  color: $color-text-light;
+  border: none;
+  border-radius: $border-radius-button;
+  box-shadow: $shadow-vercel;
+  cursor: pointer;
+  transition: background-color $transition-duration $transition-timing-default,
+              transform $transition-duration-fast $transition-timing-default;
+
+  &:hover {
+    background-color: $color-accent-hover;
+    transform: scale(1.02);
+  }
+
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 $focus-ring-width $focus-ring-color,
+                0 0 0 calc($focus-ring-width + $focus-ring-offset) $focus-ring-color;
+  }
+}

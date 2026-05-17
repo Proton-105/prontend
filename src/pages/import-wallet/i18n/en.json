@@ -1,0 +1,10 @@
+{
+  "title": "Import Wallet",
+  "description": "Enter your private key in Base58 format to import your existing Solana wallet.",
+  "privateKeyPlaceholder": "Private Key (Base58)",
+  "import": "Import",
+  "importing": "Importing...",
+  "info": "Your private key is stored encrypted and never shared with third parties. MarketMuncher only uses it to sign transactions.",
+  "privateKeyRequired": "Private Key Required",
+  "importFailed": "Failed to import wallet. Check the key and try again."
+}

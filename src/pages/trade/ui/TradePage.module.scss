@@ -1,0 +1,205 @@
+@use '@/app/styles/variables' as *;
+
+.page {
+  
+  background-color: $color-background-dark;
+  color: $color-text-light;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  font-family: $font-family-display;
+  -webkit-font-smoothing: antialiased;
+}
+
+.backgroundEffects {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: $z-index-background;
+  overflow: hidden;
+  opacity: 0.2;
+
+  .glow1,
+  .glow2 {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    width: 40%;
+    height: 40%;
+  }
+
+  .glow1 {
+    top: 25%;
+    left: 25%;
+    background-color: rgba($color-accent, 0.1);
+  }
+  .glow2 {
+    bottom: 25%;
+    right: 25%;
+    background-color: rgba($color-success, 0.05);
+  }
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  background-color: rgba($color-background-dark, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid $color-border-dark;
+  z-index: $z-index-sticky;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-3 $spacing-4 $spacing-3;
+ 
+
+  .backButton {
+    width: $spacing-10;
+    height: $spacing-10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: $border-radius-lg;
+    background: transparent;
+    border: 1px solid $color-border-dark;
+    color: $color-text-light;
+    transition: all $transition-duration;
+    cursor: pointer;
+
+    &:hover {
+      border-color: rgba($color-accent, 0.5);
+    }
+    &:active {
+      transform: scale($active-scale);
+    }
+
+    .icon {
+      transition: transform $transition-duration;
+    }
+    &:hover .icon {
+      transform: translateX(-2px);
+    }
+  }
+
+  .title {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    letter-spacing: $letter-spacing-tight;
+    animation: fade-in $animation-duration;
+  }
+
+  .placeholder {
+    width: $spacing-10;
+  }
+}
+
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: $spacing-4 $spacing-4; // отступ для нижней панели
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-4;
+
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.advanced {
+  padding: $spacing-3 $spacing-2;
+
+  .advancedButton {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: transparent;
+    border: none;
+    padding: $spacing-3;
+    border-radius: $border-radius-lg;
+    color: $color-text-secondary;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    transition: all $transition-duration;
+    cursor: pointer;
+
+    &:hover {
+      background-color: rgba($color-surface-dark, 0.5);
+      color: $color-text-light;
+    }
+  }
+
+  .advancedInfo {
+    display: flex;
+    align-items: center;
+    gap: $spacing-2;
+    color: $color-text-tertiary;
+    font-size: $font-size-xs;
+
+    &:hover {
+      color: $color-accent;
+    }
+  }
+}
+
+.bottomBar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: $z-index-sticky;
+  max-width: $container-max-width;
+  margin: 0 auto;
+
+  .gradient {
+    height: $spacing-12;
+    background: linear-gradient(to top, $color-background-dark, transparent);
+    pointer-events: none;
+  }
+
+  .executeButton {
+    width: 100%;
+    height: $button-height-lg;
+    border: none;
+    border-radius: $border-radius-xl;
+    font-weight: $font-weight-bold;
+    font-size: $font-size-lg;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-3;
+    transition: all $transition-duration;
+    cursor: pointer;
+    margin-bottom: $spacing-2;
+
+    &.buy {
+      background-color: $color-success;
+      color: $color-background-dark;
+    //   box-shadow: $shadow-execute-glow;
+      &:hover {
+        // background-color: $color-success-dark;
+        box-shadow: 0 0 40px rgba($color-success, 0.35);
+      }
+    }
+    &.sell {
+      background-color: $color-error;
+      color: $color-text-light;
+    //   box-shadow: $shadow-error-glow;
+      &:hover {
+        // background-color: darken($color-error, 10%);
+        box-shadow: 0 0 40px rgba($color-error, 0.35);
+      }
+    }
+
+    &:active {
+      transform: scale($active-scale);
+    }
+    &:disabled {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+  }
+}

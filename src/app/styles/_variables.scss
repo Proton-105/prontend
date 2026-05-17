@@ -1,0 +1,339 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+// ============================================
+// MARKET MUNCHER - DESIGN TOKENS
+// Vercel-inspired Telegram Mini App Variables
+// ============================================
+
+// ========== COLOR SYSTEM ==========
+
+// PRIMARY COLORS
+$color-primary: #000000 !default;
+$color-primary-hover: #333333 !default;
+$color-primary-light: #f0f0f0 !default;
+
+// ACCENT COLORS (Metallic Theme)
+$color-accent: #71797E !default;
+$color-accent-hover: #8A8D8F !default;
+$color-accent-light: #BCC0C4 !default;
+
+// BACKGROUND COLORS
+$color-background: #ffffff !default;
+$color-background-dark: #000000 !default;
+$color-background-secondary: #fafafa !default;
+
+// SURFACE COLORS
+$color-surface: #fafafa !default;
+$color-surface-dark: #111111 !default;
+$color-surface-lighter: #f5f5f5 !default;
+$color-surface-darker: #1a1a1a !default;
+$color-surface-elevated: #ffffff !default;
+$color-surface-elevated-dark: #1a1a1a !default;
+
+// BORDER COLORS
+$color-border: #e5e5e5 !default;
+$color-border-dark: #333333 !default;
+$color-border-light: #f0f0f0 !default;
+$color-border-medium: #d4d4d4 !default;
+
+// STATUS COLORS
+$color-success: #22c55e !default;
+$color-success-light: rgba(34, 197, 94, 0.1) !default;
+$color-error: #ef4444 !default;
+$color-error-light: rgba(239, 68, 68, 0.1) !default;
+$color-warning: #f59e0b !default;
+$color-warning-light: rgba(245, 158, 11, 0.1) !default;
+$color-info: #3b82f6 !default;
+$color-info-light: rgba(59, 130, 246, 0.1) !default;
+
+// TEXT COLORS
+$color-text-primary: #000000 !default;
+$color-text-secondary: #666666 !default;
+$color-text-tertiary: #999999 !default;
+$color-text-light: #ffffff !default;
+$color-text-disabled: #a3a3a3 !default;
+
+// GRADIENTS
+$gradient-metallic: linear-gradient(
+  135deg,
+  rgba(255, 255, 255, 0.05) 0%,
+  rgba(255, 255, 255, 0) 25%,
+  rgba(0, 0, 0, 0.05) 50%,
+  rgba(255, 255, 255, 0.02) 75%,
+  rgba(255, 255, 255, 0.05) 100%
+) !default;
+
+$gradient-wallet-icon: linear-gradient(135deg, #71797E 0%, #9ca3af 100%) !default;
+
+// ========== TYPOGRAPHY ==========
+
+// FONT FAMILIES
+$font-family-display: 'Inter', system-ui, -apple-system, sans-serif !default;
+$font-family-mono: 'JetBrains Mono', 'SF Mono', Monaco, monospace !default;
+$font-family-icons: 'Material Symbols Outlined' !default;
+
+// FONT WEIGHTS
+$font-weight-light: 300 !default;
+$font-weight-regular: 400 !default;
+$font-weight-medium: 500 !default;
+$font-weight-semibold: 600 !default;
+$font-weight-bold: 700 !default;
+$font-weight-extrabold: 800 !default;
+
+// FONT SIZES (Mobile-first)
+$font-size-xs: 0.75rem !default;      // 12px
+$font-size-sm: 0.813rem !default;     // 13px
+$font-size-base: 0.875rem !default;   // 14px
+$font-size-md: 0.938rem !default;     // 15px
+$font-size-lg: 1.063rem !default;     // 17px
+$font-size-xl: 1.125rem !default;     // 18px
+$font-size-2xl: 1.25rem !default;     // 20px
+
+// LINE HEIGHTS
+$line-height-tight: 1.2 !default;
+$line-height-normal: 1.4 !default;
+$line-height-relaxed: 1.6 !default;
+$line-height-loose: 1.8 !default;
+
+// LETTER SPACING
+$letter-spacing-tighter: -0.02em !default;
+$letter-spacing-tight: -0.01em !default;
+$letter-spacing-normal: 0 !default;
+$letter-spacing-wide: 0.01em !default;
+$letter-spacing-wider: 0.02em !default;
+
+// ========== SPACING SYSTEM ==========
+
+// SPACING SCALE (4px base)
+$spacing-0: 0 !default;
+$spacing-1: 0.25rem !default;   // 4px
+$spacing-2: 0.5rem !default;    // 8px
+$spacing-3: 0.75rem !default;   // 12px
+$spacing-4: 1rem !default;      // 16px
+$spacing-5: 1.25rem !default;   // 20px
+$spacing-6: 1.5rem !default;    // 24px
+$spacing-7: 1.75rem !default;   // 28px
+$spacing-8: 2rem !default;      // 32px
+$spacing-9: 2.25rem !default;   // 36px
+$spacing-10: 2.5rem !default;   // 40px
+$spacing-12: 3rem !default;     // 48px
+$spacing-14: 3.5rem !default;   // 56px
+$spacing-16: 4rem !default;     // 64px
+
+// ========== BORDER RADIUS ==========
+
+$border-radius-none: 0 !default;
+$border-radius-sm: 0.25rem !default;   // 4px
+$border-radius: 0.375rem !default;     // 6px
+$border-radius-md: 0.5rem !default;    // 8px
+$border-radius-lg: 0.75rem !default;   // 12px
+$border-radius-xl: 1rem !default;      // 16px
+$border-radius-2xl: 1.25rem !default;  // 20px
+$border-radius-full: 9999px !default;
+$border-radius-card: 0.75rem !default; // 12px
+$border-radius-input: 0.5rem !default; // 8px
+$border-radius-button: 0.5rem !default; // 8px
+
+// ========== SHADOWS ==========
+
+// BOX SHADOWS
+$shadow-vercel: 0 0 0 1px rgba(0, 0, 0, 0.08) !default;
+$shadow-vercel-hover: 0 4px 14px rgba(0, 0, 0, 0.1) !default;
+$shadow-vercel-dark: 0 0 0 1px rgba(255, 255, 255, 0.1) !default;
+$shadow-vercel-dark-hover: 0 4px 14px rgba(255, 255, 255, 0.05) !default;
+$shadow-card: 0 1px 3px rgba(0, 0, 0, 0.1) !default;
+$shadow-card-dark: 0 1px 3px rgba(255, 255, 255, 0.05) !default;
+$shadow-inner-light: inset 0 1px 2px rgba(0, 0, 0, 0.05) !default;
+$shadow-inner-dark: inset 0 1px 2px rgba(255, 255, 255, 0.02) !default;
+$shadow-elevated: 0 4px 12px rgba(0, 0, 0, 0.05) !default;
+$shadow-elevated-dark: 0 4px 12px rgba(255, 255, 255, 0.03) !default;
+
+// TEXT SHADOWS
+$shadow-text-sm: 0 1px 2px rgba(0, 0, 0, 0.1) !default;
+$shadow-text: 0 2px 4px rgba(0, 0, 0, 0.1) !default;
+
+// ========== SIZES & DIMENSIONS ==========
+
+// CONTAINER WIDTHS
+$container-max-width: 28rem !default;  // 448px (для mobile)
+$container-padding: 1rem !default;     // 16px
+
+// HEADER HEIGHTS
+$header-height: 3.5rem !default;       // 56px
+$header-height-mobile: 3rem !default;  // 48px
+
+// BUTTON SIZES
+$button-height-sm: 2rem !default;      // 32px
+$button-height: 2.5rem !default;       // 40px
+$button-height-lg: 3.5rem !default;    // 56px
+$button-padding-x: 1.5rem !default;
+$button-padding-y: 0.75rem !default;
+
+// INPUT SIZES
+$input-height: 3rem !default;          // 48px
+$input-padding-x: 1rem !default;
+$input-padding-y: 0.75rem !default;
+
+// ICON SIZES
+$icon-size-xs: 1rem !default;          // 16px
+$icon-size-sm: 1.125rem !default;      // 18px
+$icon-size: 1.25rem !default;          // 20px
+$icon-size-lg: 1.5rem !default;        // 24px
+$icon-size-xl: 2rem !default;          // 32px
+
+// AVATAR SIZES
+$avatar-size-xs: 1.5rem !default;      // 24px
+$avatar-size-sm: 2rem !default;        // 32px
+$avatar-size: 2.5rem !default;         // 40px
+$avatar-size-lg: 3rem !default;        // 48px
+
+// ========== TRANSITIONS & ANIMATIONS ==========
+
+// TRANSITION TIMING
+$transition-duration-fast: 100ms !default;
+$transition-duration: 200ms !default;
+$transition-duration-slow: 300ms !default;
+
+// TRANSITION FUNCTIONS
+$transition-timing-default: cubic-bezier(0.4, 0, 0.2, 1) !default;
+$transition-timing-ease-in: cubic-bezier(0.4, 0, 1, 1) !default;
+$transition-timing-ease-out: cubic-bezier(0, 0, 0.2, 1) !default;
+$transition-timing-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1) !default;
+
+// ANIMATION DURATIONS
+$animation-duration-fast: 150ms !default;
+$animation-duration: 300ms !default;
+$animation-duration-slow: 500ms !default;
+
+// KEYFRAMES (определены как строки для использования в @keyframes)
+$keyframes-vercel-pulse: (
+  '0%, 100%': (opacity: 1),
+  '50%': (opacity: 0.5)
+) !default;
+
+$keyframes-metallic-shine: (
+  '0%, 100%': ('background-position': '0% 50%'),
+  '50%': ('background-position': '100% 50%')
+) !default;
+
+$keyframes-success-pulse: (
+  '0%, 100%': (
+    transform: 'scale(1)',
+    opacity: 1
+  ),
+  '50%': (
+    transform: 'scale(1.05)',
+    opacity: 0.8
+  )
+) !default;
+
+// ANIMATION NAMES
+$animation-vercel-pulse: vercel-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite !default;
+$animation-metallic-shine: metallic-shine 3s ease-in-out infinite !default;
+$animation-success-pulse: success-pulse 1.5s ease-in-out infinite !default;
+
+// ========== Z-INDEX LAYERS ==========
+
+$z-index-background: -1 !default;
+$z-index-base: 0 !default;
+$z-index-elevated: 10 !default;
+$z-index-sticky: 100 !default;
+$z-index-dropdown: 200 !default;
+$z-index-modal: 300 !default;
+$z-index-popover: 400 !default;
+$z-index-tooltip: 500 !default;
+$z-index-toast: 600 !default;
+
+// ========== BREAKPOINTS ==========
+
+$breakpoint-mobile: 640px !default;    // sm
+$breakpoint-tablet: 768px !default;    // md
+$breakpoint-desktop: 1024px !default;  // lg
+$breakpoint-wide: 1280px !default;     // xl
+
+// ========== COMPONENT-SPECIFIC VARIABLES ==========
+
+// RECOVERY PHRASE GRID
+$phrase-grid-columns: 3 !default;
+$phrase-grid-gap: 0.5rem !default;     // 8px
+$phrase-item-padding: 0.5rem 0.625rem !default; // 8px 10px
+$phrase-number-width: 1rem !default;   // 16px
+
+// WORD CARDS
+$word-card-border: 1px solid $color-border !default;
+$word-card-border-dark: 1px solid $color-border-dark !default;
+$word-card-hover-transform: translateY(-1px) !default;
+$word-card-hover-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !default;
+$word-card-hover-shadow-dark: 0 4px 12px rgba(255, 255, 255, 0.05) !default;
+
+// WALLET ADDRESS DISPLAY
+$wallet-address-bg: $color-surface-lighter !default;
+$wallet-address-bg-dark: $color-surface-darker !default;
+$wallet-address-truncate-width: 8ch !default;
+
+// ========== MIXIN VARIABLES ==========
+
+// FOCUS STATES
+$focus-ring-width: 2px !default;
+$focus-ring-color: rgba(0, 0, 0, 0.2) !default;
+$focus-ring-color-dark: rgba(255, 255, 255, 0.2) !default;
+$focus-ring-offset: 2px !default;
+
+// ACTIVE STATES
+$active-scale: 0.98 !default;
+$active-scale-sm: 0.95 !default;
+
+// HOVER STATES
+$hover-opacity: 0.9 !default;
+$hover-brightness: 1.05 !default;
+
+// ========== UTILITY CLASSES BASE ==========
+
+// SCROLLBAR
+$scrollbar-width: 0px !default;
+$scrollbar-track-color: transparent !default;
+$scrollbar-thumb-color: rgba(0, 0, 0, 0.1) !default;
+$scrollbar-thumb-color-dark: rgba(255, 255, 255, 0.1) !default;
+
+// SELECTION
+$selection-bg: rgba(0, 0, 0, 0.1) !default;
+$selection-color: inherit !default;
+
+// TAP HIGHLIGHT
+$tap-highlight-color: transparent !default;
+
+// ========== DARK THEME OVERRIDES ==========
+
+// Создаем карту для темной темы
+$dark-theme-colors: (
+  'primary': $color-primary,
+  'primary-hover': $color-primary-hover,
+  'background': $color-background-dark,
+  'surface': $color-surface-dark,
+  'surface-lighter': $color-surface-darker,
+  'border': $color-border-dark,
+  'text-primary': $color-text-light,
+  'text-secondary': $color-text-tertiary,
+  'text-tertiary': $color-text-secondary,
+  'shadow-card': $shadow-card-dark,
+  'shadow-vercel': $shadow-vercel-dark,
+  'shadow-vercel-hover': $shadow-vercel-dark-hover,
+  'shadow-inner': $shadow-inner-dark
+) !default;
+
+// ========== EXPORT FOR JS (если нужно) ==========
+
+:export {
+  // Цвета для использования в JS
+  primaryColor: $color-primary;
+  accentColor: $color-accent;
+  backgroundColor: $color-background;
+  textPrimaryColor: $color-text-primary;
+  
+  // Размеры для JS
+  containerMaxWidth: $container-max-width;
+  buttonHeightLg: $button-height-lg;
+  
+  // Токены для анимаций
+  transitionDuration: $transition-duration;
+  transitionTiming: $transition-timing-default;
+}

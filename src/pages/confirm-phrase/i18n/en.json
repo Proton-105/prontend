@@ -1,0 +1,9 @@
+{
+  "title": "Confirm Recovery Phrase",
+  "instruction": "To continue, confirm the words from your recovery phrase.",
+  "wordLabel": "Word #{{number}}",
+  "wordPlaceholder": "Enter word #{{number}}",
+  "security": "Your recovery phrase is never stored on our servers. It's encrypted and stored locally on your device.",
+  "confirmButton": "Confirm and Continue",
+  "errorMessage": "Incorrect words. Please try again."
+}

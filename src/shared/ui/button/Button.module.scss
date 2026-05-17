@@ -1,0 +1,74 @@
+@use '@/app/styles/variables' as *;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-2;
+  border-radius: $border-radius-lg;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  padding: $button-padding-y $button-padding-x;
+  transition: all $transition-duration $transition-timing-default;
+  border: 1px solid $color-border-dark;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+
+  &:active {
+    transform: scale($active-scale);
+  }
+
+  &.fullWidth {
+    width: 100%;
+  }
+}
+
+.primary {
+  background-color: $color-surface-dark;
+  color: $color-text-light;
+  box-shadow: $shadow-card-dark;
+
+  &:hover {
+    background-color: $color-surface-darker;
+    border-color: rgba($color-accent, 0.5);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  }
+
+  .icon {
+    color: $color-accent;
+    transition: color $transition-duration;
+  }
+
+  &:hover .icon {
+    color: $color-accent-hover;
+  }
+}
+
+.secondary {
+  background-color: transparent;
+  color: $color-text-light;
+
+  &:hover {
+    background-color: $color-surface-darker;
+    border-color: rgba($color-accent, 0.3);
+    transform: translateY(-2px);
+  }
+
+  .icon {
+    color: $color-text-tertiary;
+    transition: color $transition-duration;
+  }
+
+  &:hover .icon {
+    color: $color-accent;
+  }
+}
+
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}

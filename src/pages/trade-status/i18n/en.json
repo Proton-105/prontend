@@ -1,0 +1,22 @@
+
+    {
+        "title": "Trade Status",
+        "executing": "Executing Trade",
+        "submitting": "Submitting transaction to the blockchain network",
+        "status": "Status:",
+        "processing": "Processing",
+        "viaJito": "via Jito bundle",
+        "token": "Token",
+        "amount": "Amount",
+        "estimatedReceived": "Estimated Received",
+        "slippage": "Slippage Tolerance",
+        "txId": "Transaction ID",
+        "copy": "Copy",
+        "confirmation": "Blockchain Confirmation",
+        "pending": "Pending...",
+        "infoMessage": "Transaction is being processed. This usually takes 10-30 seconds.",
+        "doNotClose": "Do not close the app while transaction is pending",
+        "viewExplorer": "View on Explorer",
+        "refresh": "Refresh Status"
+    }
+

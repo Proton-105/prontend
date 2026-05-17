@@ -1,0 +1,21 @@
+@use '@/app/styles/variables' as *;
+
+.card {
+  background-color: $color-surface-dark;
+  border: 1px solid $color-border-dark;
+  border-radius: $border-radius-xl;
+  padding: $spacing-5;
+  box-shadow: $shadow-card-dark;
+  position: relative;
+  overflow: hidden;
+
+  &.metallic::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: $gradient-metallic;
+    background-size: 200% 200%;
+    animation: $animation-metallic-shine;
+    pointer-events: none;
+  }
+}

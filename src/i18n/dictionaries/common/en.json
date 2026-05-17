@@ -1,0 +1,19 @@
+{
+  "buttons": {
+    "create": "Create",
+    "import": "Import",
+    "cancel": "Cancel",
+    "save": "Save",
+    "confirm": "Confirm"
+  },
+  "loading": "Loading...",
+  "error": "Error",
+  "success": "Success",
+  "nav": {
+    "trade": "Trade",
+    "portfolio": "Portfolio",
+    "wallet": "Wallet",
+    "alerts": "Alerts",
+    "auto":"AutoMate"
+  }
+}

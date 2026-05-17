@@ -1,0 +1,30 @@
+{
+  "title": "MarketMuncher",
+  "subtitle": "Elite Trading on Solana",
+  "features": {
+    "execution": {
+      "title": "Lightning-Fast Execution",
+      "description": "Sub-second trades with minimal latency"
+    },
+    "protection": {
+      "title": "Smart Protection",
+      "description": "Loss Shield with advanced risk management"
+    },
+    "automation": {
+      "title": "Automated Trading",
+      "description": "Sniper bots with customizable strategies"
+    }
+  },
+  "createWallet": "Create New Wallet",
+  "importWallet": "Import Existing Wallet",
+  "security": {
+    "nonCustodial": "Non-Custodial • Your Keys, Your Crypto",
+    "message": "Security First: All keys are encrypted locally. MarketMuncher never stores or transmits private keys.",
+    "solana": "Solana Powered",
+    "audited": "Audited Code"
+  },
+  "fallback": {
+    "title": "Please open in Telegram",
+    "message": "This app is designed exclusively for Telegram Mini Apps."
+  }
+}

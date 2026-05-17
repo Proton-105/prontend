@@ -1,0 +1,11 @@
+{
+  "title": "Create Wallet",
+  "walletCreated": "Wallet successfully created",
+  "copyAddress": "Copy",
+  "recoveryPhrase": "Recovery Phrase",
+  "wordsCount": "12 WORDS",
+  "copyPhrase": "Copy phrase",
+  "warning": "Save these words in a secure location. Never share your recovery phrase with anyone.",
+  "confirmation": "I have saved my recovery phrase. I understand that it cannot be recovered if lost.",
+  "continue": "Continue to Portfolio"
+}

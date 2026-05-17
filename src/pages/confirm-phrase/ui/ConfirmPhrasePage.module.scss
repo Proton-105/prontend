@@ -1,0 +1,271 @@
+@use '@/app/styles/variables' as *;
+
+.page {
+  min-height: 100dvh;
+  background-color: $color-background-dark;
+  color: $color-text-light;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  font-family: $font-family-display;
+  -webkit-font-smoothing: antialiased;
+}
+
+.backgroundEffects {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: $z-index-background;
+  overflow: hidden;
+  opacity: 0.8;
+
+  .glow1,
+  .glow2 {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    width: 40%;
+    height: 40%;
+  }
+
+  .glow1 {
+    top: -10%;
+    left: -10%;
+    background-color: rgba($color-accent, 0.05);
+  }
+
+  .glow2 {
+    bottom: -10%;
+    right: -10%;
+    background-color: rgba($color-primary, 0.05);
+  }
+}
+
+.mainContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+ 
+  max-width: $container-max-width;
+  margin: 0 auto;
+  padding: $spacing-4 $spacing-4 $spacing-6;
+  position: relative;
+  z-index: $z-index-elevated;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-2 0 $spacing-4;
+  flex-shrink: 0;
+
+  .backButton {
+    width: $spacing-10;
+    height: $spacing-10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: $border-radius-full;
+    background: transparent;
+    border: none;
+    color: $color-text-secondary;
+    cursor: pointer;
+    transition: all $transition-duration;
+
+    &:hover {
+      background-color: $color-surface-darker;
+      color: $color-text-light;
+    }
+
+    &:active {
+      transform: scale($active-scale);
+    }
+  }
+
+  .title {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    letter-spacing: $letter-spacing-tight;
+    color: $color-text-light;
+  }
+
+  .placeholder {
+    width: $spacing-10;
+  }
+}
+
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: $spacing-4;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-6;
+
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.instruction {
+  padding: 0 $spacing-4;
+  margin-top: $spacing-2;
+
+  p {
+    text-align: center;
+    color: $color-text-tertiary;
+    font-size: $font-size-md;
+    line-height: $line-height-relaxed;
+  }
+}
+
+.card {
+  background-color: $color-surface-dark;
+  border: 1px solid $color-border-dark;
+  border-radius: $border-radius-xl;
+  padding: $spacing-6;
+  box-shadow: $shadow-card-dark;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-6;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: $gradient-metallic;
+    background-size: 200% 200%;
+    animation: $animation-metallic-shine;
+    pointer-events: none;
+  }
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2;
+  position: relative;
+  z-index: 1;
+
+  .label {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-medium;
+    color: $color-text-secondary;
+    text-transform: uppercase;
+    letter-spacing: $letter-spacing-wide;
+    margin-left: $spacing-1;
+  }
+
+  // Стили для Input компонента (можно доопределить)
+  :global(.input) {
+    width: 100%;
+    height: $input-height;
+    border-radius: $border-radius-lg;
+    background-color: $color-surface-darker;
+    border: 1px solid $color-border-dark;
+    padding: 0 $spacing-4;
+    color: $color-text-light;
+    font-size: $font-size-md;
+    font-family: $font-family-mono;
+    letter-spacing: $letter-spacing-wide;
+    transition: all $transition-duration;
+
+    &::placeholder {
+      color: $color-text-secondary;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $color-accent;
+      box-shadow: 0 0 0 1px rgba($color-accent, 0.2);
+    }
+  }
+}
+
+.errorMessage {
+  min-height: $spacing-5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-1;
+  color: $color-error;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  opacity: 0;
+  transition: opacity $transition-duration;
+  position: relative;
+  z-index: 1;
+
+  &.visible {
+    opacity: 1;
+  }
+
+  .icon {
+    font-size: $icon-size-xs;
+  }
+}
+
+.security {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-2;
+  padding: 0 $spacing-4;
+  color: $color-text-secondary;
+  font-size: $font-size-xs;
+
+  .icon {
+    font-size: $icon-size-sm;
+    margin-top: 2px;
+    color: $color-info;
+  }
+
+  p {
+    flex: 1;
+    line-height: $line-height-normal;
+  }
+}
+
+.footer {
+  flex-shrink: 0;
+  padding-top: $spacing-4;
+  position: relative;
+  z-index: 1;
+
+  .submitButton {
+    height: $button-height-lg;
+    font-size: $font-size-md;
+    background-color: $color-accent;
+    border: 1px solid $color-accent;
+    color: $color-text-light;
+    box-shadow: $shadow-vercel-dark;
+
+    &:hover {
+      background-color: $color-accent-hover;
+      border-color: $color-accent-hover;
+      transform: translateY(-2px);
+      box-shadow: $shadow-vercel-dark-hover;
+    }
+
+    &:active {
+      transform: scale($active-scale);
+    }
+
+    .icon {
+      color: $color-text-light;
+    }
+  }
+}
+
+.error {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $color-background-dark;
+  color: $color-text-light;
+}

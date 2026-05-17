@@ -1,0 +1,42 @@
+@use '@/app/styles/variables' as *;
+
+.summary {
+  background-color: rgba($color-surface-dark, 0.5);
+  border: 1px solid rgba($color-border-dark, 0.5);
+  border-radius: $border-radius-xl;
+  padding: $spacing-5;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 300px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: $font-size-sm;
+}
+
+.label {
+  color: $color-text-secondary;
+}
+
+.value {
+  color: $color-text-light;
+  font-family: $font-family-mono;
+  font-weight: $font-weight-semibold;
+
+  &.positive {
+    color: $color-success;
+  }
+}
+
+.divider {
+  height: 1px;
+  background-color: $color-border-dark;
+  margin: $spacing-4 0;
+}
+
+.animatePrice {
+  animation: price-pulse 3s ease-in-out infinite;
+}

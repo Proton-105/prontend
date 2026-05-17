@@ -1,0 +1,621 @@
+// src/pages/position-details/ui/PositionDetailsPage.module.scss
+@use '@/app/styles/variables' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-background-dark;
+  color: $color-text-light;
+  font-family: $font-family-display;
+  max-width: $container-max-width;
+  margin: 0 auto;
+  padding-bottom: 120px; // место для action dock + bottom nav
+  position: relative;
+}
+
+.loadingContainer,
+.errorContainer {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $color-background-dark;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: $z-index-sticky;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-3 $spacing-4;
+  background: rgba($color-background-dark, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid $color-border-dark;
+}
+
+.backButton,
+.moreButton {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: $border-radius-full;
+  background: transparent;
+  border: none;
+  color: $color-text-light;
+  cursor: pointer;
+  transition: background $transition-duration-fast;
+
+  &:hover {
+    background: $color-surface-darker;
+  }
+
+  &:active {
+    transform: scale($active-scale);
+  }
+}
+
+.titleGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.title {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  letter-spacing: $letter-spacing-tight;
+}
+
+.subtitle {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  color: $color-accent;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.main {
+  padding: $spacing-4;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-5;
+  animation: fadeIn $animation-duration ease-out;
+}
+
+// Metallic background effect
+.metallicBg {
+  position: relative;
+  background: $color-surface-dark;
+  border: 1px solid $color-border-dark;
+  border-radius: $border-radius-xl;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: $gradient-metallic;
+    background-size: 200% 200%;
+    animation: metallicShine 3s ease-in-out infinite;
+    pointer-events: none;
+  }
+}
+
+@keyframes metallicShine {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+// Performance Card
+.performanceCard {
+  padding: $spacing-6;
+  position: relative;
+
+  .glow {
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 128px;
+    height: 128px;
+    background: rgba($color-accent, 0.1);
+    border-radius: $border-radius-full;
+    filter: blur(48px);
+    transition: all $transition-duration-slow;
+    pointer-events: none;
+  }
+
+  &:hover .glow {
+    background: rgba($color-accent, 0.2);
+  }
+
+  .content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .label {
+    color: $color-text-secondary;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+  }
+
+  .valueRow {
+    display: flex;
+    align-items: baseline;
+    gap: $spacing-2;
+    margin-top: $spacing-1;
+  }
+
+  .value {
+    font-size: 2.25rem;
+    font-weight: $font-weight-semibold;
+    letter-spacing: $letter-spacing-tighter;
+    font-family: $font-family-mono;
+  }
+
+  .usdRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: $spacing-2;
+  }
+
+  .usdValue {
+    color: $color-text-secondary;
+    font-size: $font-size-md;
+    font-family: $font-family-mono;
+  }
+
+  .pnlBadge {
+    display: flex;
+    align-items: center;
+    gap: $spacing-1;
+    padding: $spacing-1 $spacing-3;
+    border-radius: $border-radius-full;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    border-width: 1px;
+    border-style: solid;
+
+    &.profit {
+      background: rgba($color-success, 0.1);
+      color: $color-success;
+      border-color: rgba($color-success, 0.2);
+    }
+
+    &.loss {
+      background: rgba($color-error, 0.1);
+      color: $color-error;
+      border-color: rgba($color-error, 0.2);
+    }
+  }
+}
+
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $spacing-4;
+  margin-top: $spacing-4;
+  padding-top: $spacing-4;
+  border-top: 1px solid $color-border-dark;
+  position: relative;
+  z-index: 1;
+}
+
+.metric {
+  text-align: center;
+}
+
+.metricLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  font-weight: $font-weight-medium;
+  text-transform: uppercase;
+  letter-spacing: $letter-spacing-wide;
+}
+
+.metricValue {
+  display: block;
+  margin-top: $spacing-1;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  font-family: $font-family-mono;
+
+  &.profit { color: $color-success; }
+  &.loss { color: $color-error; }
+}
+
+// Price Grid
+.priceGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $spacing-3;
+}
+
+.priceCard {
+  background: $color-surface-dark;
+  border: 1px solid $color-border-dark;
+  border-radius: $border-radius-lg;
+  padding: $spacing-4;
+  text-align: center;
+
+  &.markCard {
+    border-color: $color-accent;
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: $color-accent;
+    }
+  }
+}
+
+.priceLabel {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+  font-weight: $font-weight-medium;
+  text-transform: uppercase;
+  letter-spacing: $letter-spacing-wide;
+  display: block;
+  margin-bottom: $spacing-1;
+}
+
+.priceValue {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  font-family: $font-family-mono;
+}
+
+// Smart Exit Card
+.smartExitCard {
+  padding: $spacing-5;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-4;
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+
+  h3 {
+    font-size: $font-size-md;
+    font-weight: $font-weight-semibold;
+  }
+}
+
+.accentIcon {
+  color: $color-accent;
+  font-size: 20px;
+}
+
+.modifyLink {
+  display: flex;
+  align-items: center;
+  gap: $spacing-1;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  color: $color-accent;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color $transition-duration-fast;
+
+  &:hover {
+    color: $color-accent-hover;
+  }
+}
+
+.exitRows {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-4;
+}
+
+.exitRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.exitInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.exitTitle {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+}
+
+.exitDetails {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  margin-top: 2px;
+
+  .profit & { color: $color-success; }
+  .loss & { color: $color-error; }
+}
+
+.toggleSwitch {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 24px;
+
+  input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+}
+
+.toggleSlider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: $color-surface-darker;
+  border: 1px solid $color-border-dark;
+  transition: 0.3s;
+  border-radius: 24px;
+
+  &:before {
+    position: absolute;
+    content: '';
+    height: 18px;
+    width: 18px;
+    left: 2px;
+    bottom: 2px;
+    background-color: white;
+    transition: 0.3s;
+    border-radius: 50%;
+  }
+}
+
+input:checked + .toggleSlider {
+  background-color: $color-accent;
+  border-color: $color-accent;
+}
+
+input:checked + .toggleSlider:before {
+  transform: translateX(24px);
+}
+
+.divider {
+  height: 1px;
+  background: $color-border-dark;
+  width: 100%;
+}
+
+.trailingStop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: $spacing-4;
+  padding-top: $spacing-4;
+  border-top: 1px solid $color-border-dark;
+}
+
+.trailingInfo {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+}
+
+.mutedIcon {
+  color: $color-text-tertiary;
+  font-size: 18px;
+}
+
+.trailingBadge {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  background: $color-surface-darker;
+  padding: $spacing-1 $spacing-2;
+  border-radius: $border-radius;
+}
+
+// Risk Radar
+.riskRadar {
+  padding: $spacing-5;
+}
+
+.radarHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-3;
+}
+
+.radarTitle {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+}
+
+.safeBadge {
+  padding: $spacing-1 $spacing-2;
+  background: rgba($color-success, 0.1);
+  color: $color-success;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  text-transform: uppercase;
+  border-radius: $border-radius;
+  border: 1px solid rgba($color-success, 0.2);
+}
+
+.indicators {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-2;
+  margin-bottom: $spacing-4;
+}
+
+.indicator {
+  display: flex;
+  align-items: center;
+  gap: $spacing-1;
+  padding: $spacing-2 $spacing-3;
+  background: $color-surface-darker;
+  border: 1px solid $color-border-dark;
+  border-radius: $border-radius-lg;
+  font-size: $font-size-xs;
+
+  .successIcon {
+    color: $color-success;
+    font-size: 16px;
+  }
+}
+
+.riskScore {
+  margin-top: $spacing-4;
+  padding-top: $spacing-4;
+  border-top: 1px solid $color-border-dark;
+}
+
+.scoreLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  margin-bottom: $spacing-2;
+}
+
+.scoreValue {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  color: $color-success;
+}
+
+.progressBar {
+  width: 100%;
+  height: 6px;
+  background: $color-surface-darker;
+  border-radius: $border-radius-full;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: $color-success;
+  border-radius: $border-radius-full;
+}
+
+// Position Details
+.detailsCard {
+  padding: $spacing-5;
+}
+
+.detailsTitle {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  margin-bottom: $spacing-3;
+}
+
+.detailsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-3;
+}
+
+.detailRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-1 0;
+}
+
+.detailLabel {
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+}
+
+.detailValue {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  font-family: $font-family-mono;
+
+  &.positive {
+    color: $color-success;
+  }
+}
+
+// Action Dock
+.actionDock {
+  position: fixed;
+  bottom: 72px; // высота bottom nav
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: $container-max-width;
+  padding: $spacing-4;
+  display: flex;
+  gap: $spacing-3;
+  z-index: $z-index-sticky;
+  background: linear-gradient(to top, rgba($color-background-dark, 0.9), transparent);
+  pointer-events: none;
+
+  .actionButton {
+    flex: 1;
+    pointer-events: auto;
+    height: $button-height-lg;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-2;
+    font-weight: $font-weight-semibold;
+    border-radius: $border-radius-lg;
+    transition: all $transition-duration;
+  }
+}
+
+// Для кастомных стилей кнопок, если не используем shared Button с variant
+:global {
+  .btn-danger {
+    background: $color-error-light;
+    color: $color-error;
+    border: 1px solid rgba($color-error, 0.3);
+    &:hover {
+      background: rgba($color-error, 0.2);
+    }
+  }
+
+  .btn-accent {
+    background: $color-accent;
+    color: white;
+    border: 1px solid $color-accent;
+    &:hover {
+      background: $color-accent-hover;
+    }
+  }
+}

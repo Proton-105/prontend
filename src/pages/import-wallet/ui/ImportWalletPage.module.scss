@@ -1,0 +1,230 @@
+@use '@/app/styles/variables' as *;
+
+.importWalletPage {
+  min-height: 100dvh;
+  background-color: $color-background-dark;
+  color: $color-text-light;
+  font-family: $font-family-display;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+
+  &[data-theme='light'] {
+    background-color: $color-background;
+    color: $color-text-primary;
+  }
+}
+
+.backgroundEffects {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: $z-index-background;
+  overflow: hidden;
+}
+
+.glow1,
+.glow2,
+.glow3 {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  animation: pulse-slow 3s ease-in-out infinite;
+}
+
+.glow1 {
+  top: 25%;
+  left: 25%;
+  width: 40%;
+  height: 40%;
+  background-color: rgba($color-accent, 0.1);
+}
+
+.glow2 {
+  bottom: 25%;
+  right: 25%;
+  width: 40%;
+  height: 40%;
+  background-color: rgba($color-success, 0.05);
+  animation-delay: 1s;
+}
+
+.glow3 {
+  top: 33%;
+  right: 33%;
+  width: 30%;
+  height: 30%;
+  background-color: rgba($color-info, 0.05);
+  filter: blur(80px);
+  animation-delay: 2s;
+}
+
+.gridPattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+.mainContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem;
+  max-width: 24rem;
+  margin: 0 auto;
+  position: relative;
+  z-index: $z-index-elevated;
+  min-height: 100dvh;
+  animation: fade-in $animation-duration ease-out;
+}
+
+.header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-8;
+  position: relative;
+}
+
+.backButton {
+  background: none;
+  border: none;
+  color: $color-text-light;
+  cursor: pointer;
+  padding: $spacing-2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: $transition-duration $transition-timing-default;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: $font-weight-bold;
+  text-align: center;
+  color: $color-text-light;
+  margin: 0;
+}
+
+.placeholder {
+  width: 2rem;
+}
+
+.content {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-6;
+}
+
+.description {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  text-align: center;
+  line-height: $line-height-normal;
+  margin-bottom: $spacing-4;
+}
+
+.inputWrapper {
+  width: 100%;
+}
+
+.input {
+  width: 85%;
+  background-color: $color-surface-dark;
+  border: 1px solid $color-border-dark;
+  border-radius: $border-radius-lg;
+  padding: $spacing-3 $spacing-4;
+  color: $color-text-light;
+  font-size: $font-size-sm;
+  transition: $transition-duration $transition-timing-default;
+
+  &:focus {
+    outline: none;
+    border-color: $color-accent;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+  }
+
+  &.error {
+    border-color: red;
+  }
+}
+
+.error {
+  color: red;
+  font-size: $font-size-xs;
+  margin-top: $spacing-2;
+  text-align: left;
+}
+
+.infoCard {
+  background-color: rgba($color-surface-dark, 0.6);
+  border: 1px solid $color-border-dark;
+  border-radius: $border-radius-lg;
+  padding: $spacing-4;
+  display: flex;
+  gap: $spacing-3;
+  align-items: flex-start;
+  margin-top: $spacing-4;
+}
+
+.infoIcon {
+  color: $color-info;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.infoCard p {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  line-height: $line-height-normal;
+  margin: 0;
+}
+
+.footer {
+  width: 100%;
+  margin-top: $spacing-8;
+  padding-bottom: $spacing-4;
+}
+
+.importButton {
+  width: 100%;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-slow {
+  0%,
+  100% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}

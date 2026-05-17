@@ -1,0 +1,9 @@
+{
+    "buttons": {
+    "create": "Create",
+    "import": "Import",
+    "cancel": "Cancel",
+    "save": "Save",
+    "confirm": "Confirm"
+  }
+}

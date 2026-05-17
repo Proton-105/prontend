@@ -1,0 +1,59 @@
+@use '@/app/styles/variables' as *;
+
+.checkboxWrapper {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+  cursor: pointer;
+}
+
+.checkbox {
+  appearance: none;
+  background-color: transparent;
+  border: 2px solid $color-border-medium;
+  border-radius: $border-radius;
+  width: $spacing-5;
+  height: $spacing-5;
+  cursor: pointer;
+  position: relative;
+  transition: all $transition-duration-fast $transition-timing-default;
+
+  &:checked {
+    background-color: $color-primary;
+    border-color: $color-primary;  
+
+    &::after {
+      content: '✓';
+      position: absolute;
+      color: $color-text-light;
+      font-size: $font-size-sm;
+      font-weight: $font-weight-bold;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  // Dark theme
+  :global(.dark) & {
+    border-color: $color-border-dark;
+
+    &:checked {
+      background-color: $color-accent;
+      border-color: $color-accent;
+    }
+  }
+}
+
+.label {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  font-family: $font-family-display;
+  line-height: $line-height-normal;
+  flex: 1;
+  transition: color $transition-duration-fast;
+
+  .checkboxWrapper:hover & {
+    color: $color-text-light  ;
+  }
+}

@@ -1,0 +1,13 @@
+@use '@/app/styles/variables' as *;
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-3;
+  width: 100%;
+  animation: slide-up $animation-duration-slow ease-out 0.2s both;
+}
+
+.buttonIcon {
+  font-size: $icon-size-sm;
+}

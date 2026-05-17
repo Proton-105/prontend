@@ -1,0 +1,19 @@
+{
+  "executeTrade": "Execute Trade",
+  "buy": "BUY",
+  "sell": "SELL",
+  "tokenAddress": "Token Address",
+  "rugRadar": "Rug Radar",
+  "pasteAddress": "Paste address...",
+  "amountSol": "Amount (SOL)",
+  "available": "Available",
+  "estimatedReceived": "Estimated Received",
+  "priceImpact": "Price Impact",
+  "networkFee": "Network Fee",
+  "minimumReceived": "Minimum Received",
+  "advancedOptions": "Advanced options",
+  "autoSlippage": "Auto (1%)",
+  "executeBuy": "Execute Buy Order",
+  "executeSell": "Execute Sell Order",
+  "executing": "Executing..."
+}

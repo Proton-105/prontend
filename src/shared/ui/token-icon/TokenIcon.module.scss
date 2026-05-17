@@ -1,0 +1,27 @@
+@use '@/app/styles/variables' as *;
+
+.image {
+  border-radius: $border-radius-full;
+  object-fit: cover;
+}
+
+.fallback {
+  border-radius: $border-radius-full;
+  background: $gradient-wallet-icon;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: $font-weight-bold;
+  color: $color-text-light;
+  font-size: $font-size-sm;
+
+  &.sm {
+    font-size: $font-size-xs;
+  }
+  &.md {
+    font-size: $font-size-sm;
+  }
+  &.lg {
+    font-size: $font-size-base;
+  }
+}
